@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    function alwaysError() {
+        alert('This is a test error from cart.html!');
+    }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - BookStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background-color: #232f3e;
+            padding: 10px 0;
+            color: white;
+        }
+        
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            margin-left: auto;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 3px;
+        }
+        
+        .nav-links a:hover {
+            background-color: #37475a;
+        }
+        
+        .main-content {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            color: #232f3e;
+            margin-bottom: 30px;
+        }
+        
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+        
+        .cart-items {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .cart-item {
+            display: flex;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 100px;
+            background-color: #ddd;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #232f3e;
+            margin-bottom: 5px;
+        }
+        
+        .item-author {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .item-format {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .item-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .quantity-input {
+            border: none;
+            width: 50px;
+            text-align: center;
+            padding: 8px 4px;
+        }
+        
+        .remove-btn {
+            color: #B12704;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .remove-btn:hover {
+            color: #d13212;
+        }
+        
+        .save-later-btn {
+            color: #007185;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .save-later-btn:hover {
+            color: #005a6b;
+        }
+        
+        .item-price {
+            text-align: right;
+            flex-shrink: 0;
+            width: 80px;
+        }
+        
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #B12704;
+            margin-bottom: 5px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .cart-summary {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+        .summary-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #232f3e;
+            margin-bottom: 20px;
+        }
+        
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 5px 0;
+        }
+        
+        .summary-line.total {
+            border-top: 1px solid #ddd;
+            margin-top: 15px;
+            padding-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #B12704;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background-color: #ff9900;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #e68900;
+        }
+        
+        .security-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .continue-shopping {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .continue-shopping a {
+            color: #007185;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .continue-shopping a:hover {
+            text-decoration: underline;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 60px 40px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .empty-cart h2 {
+            color: #232f3e;
+            margin-bottom: 15px;
+        }
+        
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .shop-now-btn {
+            background-color: #ff9900;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .shop-now-btn:hover {
+            background-color: #e68900;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .item-details {
+                width: 100%;
+            }
+            
+            .item-actions {
+                justify-content: space-between;
+                width: 100%;
+            }
+            
+            .item-price {
+                text-align: left;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+    window.onload = function() {
+        if (typeof alwaysError === 'function') alwaysError();
+    };
+    </script>
+    <button onclick="alwaysError()" style="position:fixed;top:10px;right:10px;z-index:1000;">Test Error</button>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">BookStore</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="catalog.html">Books</a>
+                <a href="profile.html">My Account</a>
+                <a href="payment.html">Payment</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1 class="page-title">Shopping Cart</h1>
+        
+        <div class="cart-container">
+            <div class="cart-items">
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="https://covers.openlibrary.org/b/id/7222246-L.jpg" alt="The Great Gatsby" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title">The Great Gatsby</div>
+                        <div class="item-author">by F. Scott Fitzgerald</div>
+                        <div class="item-format">Paperback</div>
+                        <div class="item-actions">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                                <button class="quantity-btn">+</button>
+                            </div>
+                            <button class="remove-btn">Delete</button>
+                            <button class="save-later-btn">Save for later</button>
+                        </div>
+                    </div>
+                    <div class="item-price">
+                        <div class="price">₹12.99</div>
+                        <div class="original-price">₹16.99</div>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="https://covers.openlibrary.org/b/id/8228691-L.jpg" alt="To Kill a Mockingbird" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title">To Kill a Mockingbird</div>
+                        <div class="item-author">by Harper Lee</div>
+                        <div class="item-format">Hardcover</div>
+                        <div class="item-actions">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn">-</button>
+                                <input type="number" class="quantity-input" value="2" min="1">
+                                <button class="quantity-btn">+</button>
+                            </div>
+                            <button class="remove-btn">Delete</button>
+                            <button class="save-later-btn">Save for later</button>
+                        </div>
+                    </div>
+                    <div class="item-price">
+                        <div class="price">₹29.98</div>
+                        <div class="original-price">₹34.98</div>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="https://covers.openlibrary.org/b/id/7222246-L.jpg" alt="1984" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-title">1984</div>
+                        <div class="item-author">by George Orwell</div>
+                        <div class="item-format">E-book</div>
+                        <div class="item-actions">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn">-</button>
+                                <input type="number" class="quantity-input" value="1" min="1">
+                                <button class="quantity-btn">+</button>
+                            </div>
+                            <button class="remove-btn">Delete</button>
+                            <button class="save-later-btn">Save for later</button>
+                        </div>
+                    </div>
+                    <div class="item-price">
+                        <div class="price">₹9.99</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2 class="summary-title">Order Summary</h2>
+                
+                <div class="summary-line">
+                    <span>Items (4):</span>
+                    <span>₹52.96</span>
+                </div>
+                
+                <div class="summary-line">
+                    <span>Shipping:</span>
+                    <span>₹5.99</span>
+                </div>
+                
+                <div class="summary-line">
+                    <span>Tax:</span>
+                    <span>₹4.72</span>
+                </div>
+                
+                <div class="summary-line total">
+                    <span>Order Total:</span>
+                    <span>₹63.67</span>
+                </div>
+                
+                <button class="checkout-btn">Proceed to Checkout</button>
+                
+                <div class="security-info">
+                    <span>🔒</span>
+                    <span>Secure checkout with SSL encryption</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="continue-shopping">
+            <a href="#catalog">← Continue Shopping</a>
+        </div>
+    </main>
+</body>
+</html>
